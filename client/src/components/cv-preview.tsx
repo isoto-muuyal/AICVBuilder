@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, ZoomIn } from "lucide-react";
 import { CVData } from "@shared/schema";
 import ClassicTemplate from "@/components/templates/classic-template";
 import ModernTemplate from "@/components/templates/modern-template";
+import SectionReorderDialog from "@/components/section-reorder-dialog";
 
 interface CVPreviewProps {
   cvData: CVData;
@@ -10,6 +12,15 @@ interface CVPreviewProps {
 }
 
 export default function CVPreview({ cvData, onDataChange }: CVPreviewProps) {
+  const [showReorderDialog, setShowReorderDialog] = useState(false);
+
+  const handleReorderSections = (newOrder: string[]) => {
+    onDataChange({
+      ...cvData,
+      sectionOrder: newOrder
+    });
+  };
+
   return (
     <div className="h-full flex flex-col">
       <div className="bg-white border-b border-gray-200 px-6 py-4">
@@ -30,6 +41,7 @@ export default function CVPreview({ cvData, onDataChange }: CVPreviewProps) {
               variant="ghost" 
               size="sm"
               className="text-secondary hover:text-gray-700"
+              onClick={() => setShowReorderDialog(true)}
               data-testid="button-reorder-sections"
             >
               <ArrowUpDown className="w-4 h-4 mr-1" />
@@ -38,6 +50,13 @@ export default function CVPreview({ cvData, onDataChange }: CVPreviewProps) {
           </div>
         </div>
       </div>
+
+      <SectionReorderDialog
+        isOpen={showReorderDialog}
+        onClose={() => setShowReorderDialog(false)}
+        sectionOrder={cvData.sectionOrder}
+        onReorder={handleReorderSections}
+      />
       
       <div className="flex-1 overflow-auto p-6">
         <div className="max-w-2xl mx-auto">

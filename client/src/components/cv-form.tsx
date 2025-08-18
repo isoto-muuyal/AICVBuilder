@@ -10,6 +10,7 @@ import { GripVertical, Plus, Trash2, Zap, Loader2 } from "lucide-react";
 import { CVData, WorkExperience, Education, Project } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import DateInput from "@/components/date-input";
 
 interface CVFormProps {
   cvData: CVData;
@@ -358,15 +359,15 @@ export default function CVForm({ cvData, onDataChange }: CVFormProps) {
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-3">
-                  <Input
+                  <DateInput
                     value={experience.startDate}
-                    onChange={(e) => handleWorkExperienceChange(index, 'startDate', e.target.value)}
+                    onChange={(value) => handleWorkExperienceChange(index, 'startDate', value)}
                     placeholder="Start Date"
                     data-testid={`input-experience-start-${index}`}
                   />
-                  <Input
+                  <DateInput
                     value={experience.endDate}
-                    onChange={(e) => handleWorkExperienceChange(index, 'endDate', e.target.value)}
+                    onChange={(value) => handleWorkExperienceChange(index, 'endDate', value)}
                     placeholder="End Date"
                     data-testid={`input-experience-end-${index}`}
                   />
@@ -451,15 +452,15 @@ export default function CVForm({ cvData, onDataChange }: CVFormProps) {
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <Input
+                  <DateInput
                     value={education.startDate}
-                    onChange={(e) => handleEducationChange(index, 'startDate', e.target.value)}
+                    onChange={(value) => handleEducationChange(index, 'startDate', value)}
                     placeholder="Start Year"
                     data-testid={`input-education-start-${index}`}
                   />
-                  <Input
+                  <DateInput
                     value={education.endDate}
-                    onChange={(e) => handleEducationChange(index, 'endDate', e.target.value)}
+                    onChange={(value) => handleEducationChange(index, 'endDate', value)}
                     placeholder="End Year"
                     data-testid={`input-education-end-${index}`}
                   />

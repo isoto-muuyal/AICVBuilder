@@ -70,10 +70,41 @@ function enhanceTextFallback(text: string, type: 'summary' | 'experience' | 'pro
     'used': 'utilized',
     'good': 'excellent',
     'nice': 'professional',
-    'cool': 'innovative'
+    'cool': 'innovative',
+    'alot': 'a lot',
+    'recieve': 'receive',
+    'seperate': 'separate',
+    'definately': 'definitely',
+    'occured': 'occurred',
+    'managment': 'management',
+    'developement': 'development',
+    'sucessful': 'successful',
+    'responsable': 'responsible',
+    'expereince': 'experience',
+    'skillz': 'skills',
+    'experiance': 'experience',
+    'mananger': 'manager',
+    'sucessfully': 'successfully',
+    'teh': 'the',
+    'acheive': 'achieve',
+    'acheivement': 'achievement',
+    'collaberation': 'collaboration',
+    'publically': 'publicly',
+    'occassion': 'occasion',
+    'maintainance': 'maintenance',
+    'performace': 'performance',
+    'fot': 'for',
+    'studay': 'study',
+    'studant': 'student'
   };
 
   let enhanced = text;
+
+  // Fix common spelling mistakes and improve words
+  Object.entries(professionalWords).forEach(([incorrect, correct]) => {
+    const regex = new RegExp(`\\b${incorrect}\\b`, 'gi');
+    enhanced = enhanced.replace(regex, correct);
+  });
 
   // Basic improvements based on type
   switch (type) {
@@ -100,12 +131,6 @@ function enhanceTextFallback(text: string, type: 'summary' | 'experience' | 'pro
       }
       break;
   }
-
-  // Replace common words with more professional alternatives
-  Object.entries(professionalWords).forEach(([informal, formal]) => {
-    const regex = new RegExp(`\\b${informal}\\b`, 'gi');
-    enhanced = enhanced.replace(regex, formal);
-  });
 
   // Ensure proper capitalization
   enhanced = enhanced.charAt(0).toUpperCase() + enhanced.slice(1);
