@@ -235,8 +235,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate PDF
-  app.post("/api/cv/:id/pdf", async (req, res) => {
+  // Generate PDF-ready HTML
+  app.get("/api/cv/:id/print", async (req, res) => {
     try {
       const cv = await storage.getCv(req.params.id);
       if (!cv) {
@@ -246,34 +246,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate HTML for PDF
       const htmlContent = generateCVHTML(cv);
       
-      const browser = await puppeteer.launch({
-        headless: true,
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
-      });
-      
-      const page = await browser.newPage();
-      await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
-      
-      const pdf = await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        margin: {
-          top: '0.5in',
-          right: '0.5in',
-          bottom: '0.5in',
-          left: '0.5in'
-        }
-      });
-
-      await browser.close();
-
-      res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="${(cv.personalInfo as any)?.name || 'CV'}.pdf"`);
-      res.send(pdf);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(htmlContent);
       
     } catch (error) {
-      console.error("PDF generation error:", error);
-      res.status(500).json({ error: "Failed to generate PDF" });
+      console.error("Print HTML generation error:", error);
+      res.status(500).json({ error: "Failed to generate printable HTML" });
     }
   });
 

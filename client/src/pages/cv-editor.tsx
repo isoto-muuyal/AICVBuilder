@@ -11,43 +11,61 @@ import { useToast } from "@/hooks/use-toast";
 export default function CVEditor() {
   const [cvData, setCVData] = useState<CVData>(initialCVData);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+
+  const handleSave = async () => {
+    try {
+      setIsSaving(true);
+      
+      const response = await apiRequest("POST", "/api/cv", cvData);
+      const savedCV = await response.json();
+      
+      toast({
+        title: "CV Saved",
+        description: "Your CV has been successfully saved.",
+      });
+      
+      return savedCV;
+    } catch (error) {
+      toast({
+        title: "Save Failed",
+        description: "There was an error saving your CV. Please try again.",
+        variant: "destructive",
+      });
+      throw error;
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const handleDownloadPDF = async () => {
     try {
       setIsDownloading(true);
       
       // First save the CV to get an ID
-      const saveResponse = await apiRequest("POST", "/api/cv", cvData);
-      const savedCV = await saveResponse.json();
+      const savedCV = await handleSave();
       
-      // Then download the PDF
-      const response = await fetch(`/api/cv/${savedCV.id}/pdf`, {
-        method: 'POST',
-      });
+      // Open printable version in a new window
+      const printWindow = window.open(`/api/cv/${savedCV.id}/print`, '_blank');
       
-      if (!response.ok) {
-        throw new Error('Failed to generate PDF');
+      if (printWindow) {
+        printWindow.onload = () => {
+          setTimeout(() => {
+            printWindow.print();
+            printWindow.close();
+          }, 500);
+        };
       }
       
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${cvData.personalInfo.name || 'CV'}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-      
       toast({
-        title: "PDF Downloaded",
-        description: "Your CV has been successfully downloaded.",
+        title: "Print Dialog Opened",
+        description: "A print dialog has been opened. Save as PDF from the print options.",
       });
     } catch (error) {
       toast({
-        title: "Download Failed",
-        description: "There was an error downloading your CV. Please try again.",
+        title: "Print Failed",
+        description: "There was an error opening the print dialog. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -71,10 +89,12 @@ export default function CVEditor() {
               <Button 
                 variant="outline" 
                 size="sm"
+                onClick={handleSave}
+                disabled={isSaving}
                 data-testid="button-save"
               >
                 <Save className="w-4 h-4 mr-2" />
-                Save
+                {isSaving ? 'Saving...' : 'Save'}
               </Button>
               <Button 
                 onClick={handleDownloadPDF}

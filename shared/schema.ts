@@ -18,38 +18,38 @@ export const cvs = pgTable("cvs", {
 
 // Personal Info Schema
 export const personalInfoSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  title: z.string().min(1, "Professional title is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(1, "Phone number is required"),
-  summary: z.string().min(1, "Professional summary is required"),
+  name: z.string().default(""),
+  title: z.string().default(""),
+  email: z.string().default(""),
+  phone: z.string().default(""),
+  summary: z.string().default(""),
 });
 
 // Work Experience Schema
 export const workExperienceSchema = z.object({
   id: z.string(),
-  company: z.string().min(1, "Company name is required"),
-  position: z.string().min(1, "Position is required"),
-  startDate: z.string().min(1, "Start date is required"),
-  endDate: z.string().min(1, "End date is required"),
-  description: z.string().min(1, "Description is required"),
+  company: z.string().default(""),
+  position: z.string().default(""),
+  startDate: z.string().default(""),
+  endDate: z.string().default(""),
+  description: z.string().default(""),
 });
 
 // Education Schema
 export const educationSchema = z.object({
   id: z.string(),
-  institution: z.string().min(1, "Institution is required"),
-  degree: z.string().min(1, "Degree is required"),
-  startDate: z.string().min(1, "Start date is required"),
-  endDate: z.string().min(1, "End date is required"),
+  institution: z.string().default(""),
+  degree: z.string().default(""),
+  startDate: z.string().default(""),
+  endDate: z.string().default(""),
 });
 
 // Project Schema
 export const projectSchema = z.object({
   id: z.string(),
-  name: z.string().min(1, "Project name is required"),
-  description: z.string().min(1, "Description is required"),
-  link: z.string().url("Invalid URL").optional(),
+  name: z.string().default(""),
+  description: z.string().default(""),
+  link: z.string().optional(),
 });
 
 // Complete CV Schema
