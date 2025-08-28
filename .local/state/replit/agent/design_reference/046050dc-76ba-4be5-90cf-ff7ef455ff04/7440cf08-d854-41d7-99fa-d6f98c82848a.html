@@ -1,0 +1,546 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CV Generator - Create Professional Resumes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#64748B',
+                        accent: '#10B981',
+                        background: '#F8FAFC',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/heroicons@2.0.18/24/outline/index.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/heroicons@2.0.18/24/outline/style.css">
+    <style>
+        .hero-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        .drag-handle {
+            cursor: grab;
+        }
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .template-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .cv-preview {
+            transform-origin: top left;
+            transform: scale(0.85);
+        }
+    </style>
+</head>
+<body class="bg-background font-inter">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-semibold text-gray-900">AI CV Generator</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-gray-700 transition-colors" data-implementation="Save CV functionality">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                        </svg>
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2" data-implementation="PDF download functionality">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Download PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainEditor -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- @COMPONENT: FormPanel -->
+        <div class="w-2/5 bg-white border-r border-gray-200 overflow-y-auto">
+            <div class="p-6 space-y-6">
+                <!-- Template Selection -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-sm font-medium text-gray-900 mb-3">Choose Template</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="relative bg-white rounded-lg p-3 border-2 border-primary template-shadow" data-implementation="Template selection logic">
+                            <div class="text-xs text-gray-600 mb-1">Classic</div>
+                            <div class="h-16 bg-gradient-to-b from-gray-100 to-gray-200 rounded"></div>
+                            <div class="absolute top-2 right-2 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
+                                <svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <button class="relative bg-white rounded-lg p-3 border border-gray-200 hover:border-gray-300 transition-colors" data-implementation="Template selection logic">
+                            <div class="text-xs text-gray-600 mb-1">Modern</div>
+                            <div class="h-16 bg-gradient-to-br from-blue-100 to-purple-100 rounded"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="bg-white rounded-lg border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Personal Information</h3>
+                        <div class="drag-handle text-gray-400 hover:text-gray-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" value="Sarah Johnson" data-bind="personalInfo.name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Professional Title</label>
+                            <input type="text" value="Senior Software Engineer" data-bind="personalInfo.title" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" value="sarah.johnson@email.com" data-bind="personalInfo.email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                                <input type="tel" value="+1 (555) 123-4567" data-bind="personalInfo.phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Professional Summary</label>
+                            <textarea rows="3" data-bind="personalInfo.summary" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" data-mock="true">Experienced software engineer with 8+ years developing scalable web applications. Passionate about clean code, user experience, and leading cross-functional teams.</textarea>
+                            <button class="mt-2 ai-gradient text-white px-3 py-1 rounded-lg text-sm hover:opacity-90 transition-opacity flex items-center space-x-1" data-implementation="AI text improvement">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span>Improve with AI</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="bg-white rounded-lg border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Work Experience</h3>
+                        <div class="flex items-center space-x-2">
+                            <button class="text-primary hover:text-blue-700 text-sm font-medium" data-implementation="Add new experience">+ Add Experience</button>
+                            <div class="drag-handle text-gray-400 hover:text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- @MAP: experiences.map(experience => ( -->
+                    <div class="border border-gray-200 rounded-lg p-4 mb-4" data-mock="true">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <input type="text" value="TechCorp Inc." data-bind="experience.company" class="font-medium text-gray-900 border-none p-0 w-full focus:ring-0" data-mock="true">
+                                <input type="text" value="Senior Software Engineer" data-bind="experience.position" class="text-gray-600 border-none p-0 w-full focus:ring-0 mt-1" data-mock="true">
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="text-gray-400 hover:text-red-500" data-implementation="Delete experience">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <input type="text" value="Jan 2020" data-bind="experience.startDate" placeholder="Start Date" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                            <input type="text" value="Present" data-bind="experience.endDate" placeholder="End Date" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                        </div>
+                        <textarea rows="3" data-bind="experience.description" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" data-mock="true">Lead development of microservices architecture serving 1M+ users. Mentored junior developers and implemented CI/CD pipelines reducing deployment time by 60%.</textarea>
+                        <button class="mt-2 ai-gradient text-white px-3 py-1 rounded-lg text-sm hover:opacity-90 transition-opacity flex items-center space-x-1" data-implementation="AI text improvement">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Improve with AI</span>
+                        </button>
+                    </div>
+                    <!-- @END_MAP )) -->
+
+                    <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <input type="text" value="StartupXYZ" data-bind="experience.company" class="font-medium text-gray-900 border-none p-0 w-full focus:ring-0" data-mock="true">
+                                <input type="text" value="Full Stack Developer" data-bind="experience.position" class="text-gray-600 border-none p-0 w-full focus:ring-0 mt-1" data-mock="true">
+                            </div>
+                            <div class="flex items-center space-x-2 ml-4">
+                                <button class="text-gray-400 hover:text-red-500" data-implementation="Delete experience">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <input type="text" value="Jun 2018" data-bind="experience.startDate" placeholder="Start Date" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                            <input type="text" value="Dec 2019" data-bind="experience.endDate" placeholder="End Date" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                        </div>
+                        <textarea rows="3" data-bind="experience.description" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" data-mock="true">Built responsive web applications using React and Node.js. Collaborated with design team to implement pixel-perfect UIs and optimize performance.</textarea>
+                        <button class="mt-2 ai-gradient text-white px-3 py-1 rounded-lg text-sm hover:opacity-90 transition-opacity flex items-center space-x-1" data-implementation="AI text improvement">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Improve with AI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="bg-white rounded-lg border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Education</h3>
+                        <div class="flex items-center space-x-2">
+                            <button class="text-primary hover:text-blue-700 text-sm font-medium" data-implementation="Add new education">+ Add Education</button>
+                            <div class="drag-handle text-gray-400 hover:text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <input type="text" value="University of Technology" data-bind="education.institution" class="font-medium text-gray-900 border-none p-0 w-full focus:ring-0" data-mock="true">
+                                <input type="text" value="Bachelor of Science in Computer Science" data-bind="education.degree" class="text-gray-600 border-none p-0 w-full focus:ring-0 mt-1" data-mock="true">
+                            </div>
+                            <button class="text-gray-400 hover:text-red-500 ml-4" data-implementation="Delete education">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" value="2014" data-bind="education.startDate" placeholder="Start Year" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                            <input type="text" value="2018" data-bind="education.endDate" placeholder="End Year" class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="bg-white rounded-lg border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Skills</h3>
+                        <div class="drag-handle text-gray-400 hover:text-gray-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Add skills (comma separated)</label>
+                        <textarea rows="3" data-bind="skills" class="w-full px-3 py-2 border border-gray-300 rounded-lg resize-none" data-mock="true">JavaScript, React, Node.js, Python, AWS, Docker, MongoDB, PostgreSQL, Git, Agile, Team Leadership, API Design</textarea>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="bg-white rounded-lg border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Projects</h3>
+                        <div class="flex items-center space-x-2">
+                            <button class="text-primary hover:text-blue-700 text-sm font-medium" data-implementation="Add new project">+ Add Project</button>
+                            <div class="drag-handle text-gray-400 hover:text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 mb-4" data-mock="true">
+                        <div class="flex justify-between items-start mb-3">
+                            <input type="text" value="E-commerce Platform" data-bind="project.name" class="font-medium text-gray-900 border-none p-0 flex-1 focus:ring-0" data-mock="true">
+                            <button class="text-gray-400 hover:text-red-500 ml-4" data-implementation="Delete project">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <input type="url" value="https://github.com/sarah/ecommerce" data-bind="project.link" placeholder="Project URL" class="w-full mb-2 px-3 py-2 border border-gray-300 rounded text-sm" data-mock="true">
+                        <textarea rows="2" data-bind="project.description" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" data-mock="true">Full-stack e-commerce platform with React frontend and Express backend. Includes payment processing, inventory management, and real-time order tracking.</textarea>
+                        <button class="mt-2 ai-gradient text-white px-3 py-1 rounded-lg text-sm hover:opacity-90 transition-opacity flex items-center space-x-1" data-implementation="AI text improvement">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Improve with AI</span>
+                        </button>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                        <div class="flex justify-between items-start mb-3">
+                            <input type="text" value="Task Management App" data-bind="project.name" class="font-medium text-gray-900 border-none p-0 flex-1 focus:ring-0" data-mock="true">
+                            <button class="text-gray-400 hover:text-red-500 ml-4" data-implementation="Delete project">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <input type="url" value="https://taskapp.demo.com" data-bind="project.link" placeholder="Project URL" class="w-full mb-2 px-3 py-2 border border-gray-300 rounded text-sm" data-mock="true">
+                        <textarea rows="2" data-bind="project.description" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" data-mock="true">React-based task management application with drag-and-drop functionality, team collaboration features, and analytics dashboard.</textarea>
+                        <button class="mt-2 ai-gradient text-white px-3 py-1 rounded-lg text-sm hover:opacity-90 transition-opacity flex items-center space-x-1" data-implementation="AI text improvement">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Improve with AI</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FormPanel -->
+
+        <!-- @COMPONENT: PreviewPanel -->
+        <div class="w-3/5 bg-gray-50 overflow-hidden">
+            <div class="h-full flex flex-col">
+                <div class="bg-white border-b border-gray-200 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-medium text-gray-900">Live Preview</h2>
+                        <div class="flex items-center space-x-3">
+                            <button class="text-gray-500 hover:text-gray-700 text-sm flex items-center space-x-1" data-implementation="Zoom controls">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                </svg>
+                                <span>85%</span>
+                            </button>
+                            <div class="w-px h-4 bg-gray-300"></div>
+                            <button class="text-secondary hover:text-gray-700 text-sm" data-implementation="Section reordering">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                                </svg>
+                                Reorder Sections
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-1 overflow-auto p-6">
+                    <div class="max-w-2xl mx-auto">
+                        <!-- CV Preview - Classic Template -->
+                        <div class="bg-white cv-preview shadow-lg" style="width: 210mm; min-height: 297mm; padding: 2rem;" data-mock="true">
+                            <!-- Header -->
+                            <div class="border-b-2 border-gray-800 pb-6 mb-6">
+                                <h1 class="text-3xl font-bold text-gray-900 mb-2" data-bind="personalInfo.name">Sarah Johnson</h1>
+                                <h2 class="text-xl text-gray-600 mb-4" data-bind="personalInfo.title">Senior Software Engineer</h2>
+                                <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+                                    <span data-bind="personalInfo.email">sarah.johnson@email.com</span>
+                                    <span data-bind="personalInfo.phone">+1 (555) 123-4567</span>
+                                </div>
+                            </div>
+
+                            <!-- Professional Summary -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-3 uppercase tracking-wide">Professional Summary</h3>
+                                <p class="text-gray-700 leading-relaxed" data-bind="personalInfo.summary">Experienced software engineer with 8+ years developing scalable web applications. Passionate about clean code, user experience, and leading cross-functional teams.</p>
+                            </div>
+
+                            <!-- Work Experience -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4 uppercase tracking-wide">Work Experience</h3>
+                                
+                                <div class="mb-5">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900" data-bind="experience.position">Senior Software Engineer</h4>
+                                            <p class="text-gray-700" data-bind="experience.company">TechCorp Inc.</p>
+                                        </div>
+                                        <span class="text-sm text-gray-600" data-bind="experience.dates">Jan 2020 - Present</span>
+                                    </div>
+                                    <p class="text-gray-700 text-sm leading-relaxed" data-bind="experience.description">Lead development of microservices architecture serving 1M+ users. Mentored junior developers and implemented CI/CD pipelines reducing deployment time by 60%.</p>
+                                </div>
+
+                                <div class="mb-5">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900" data-bind="experience.position">Full Stack Developer</h4>
+                                            <p class="text-gray-700" data-bind="experience.company">StartupXYZ</p>
+                                        </div>
+                                        <span class="text-sm text-gray-600" data-bind="experience.dates">Jun 2018 - Dec 2019</span>
+                                    </div>
+                                    <p class="text-gray-700 text-sm leading-relaxed" data-bind="experience.description">Built responsive web applications using React and Node.js. Collaborated with design team to implement pixel-perfect UIs and optimize performance.</p>
+                                </div>
+                            </div>
+
+                            <!-- Education -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-3 uppercase tracking-wide">Education</h3>
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900" data-bind="education.degree">Bachelor of Science in Computer Science</h4>
+                                        <p class="text-gray-700" data-bind="education.institution">University of Technology</p>
+                                    </div>
+                                    <span class="text-sm text-gray-600" data-bind="education.dates">2014 - 2018</span>
+                                </div>
+                            </div>
+
+                            <!-- Skills -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-3 uppercase tracking-wide">Skills</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <!-- @MAP: skills.map(skill => ( -->
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">JavaScript</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">React</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Node.js</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Python</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">AWS</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Docker</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">MongoDB</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">PostgreSQL</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Git</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Agile</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">Team Leadership</span>
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700" data-mock="true">API Design</span>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+
+                            <!-- Projects -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-3 uppercase tracking-wide">Projects</h3>
+                                
+                                <div class="mb-4">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-semibold text-gray-900" data-bind="project.name">E-commerce Platform</h4>
+                                        <a href="#" class="text-primary text-sm hover:underline" data-bind="project.link">View Project</a>
+                                    </div>
+                                    <p class="text-gray-700 text-sm leading-relaxed" data-bind="project.description">Full-stack e-commerce platform with React frontend and Express backend. Includes payment processing, inventory management, and real-time order tracking.</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-semibold text-gray-900" data-bind="project.name">Task Management App</h4>
+                                        <a href="#" class="text-primary text-sm hover:underline" data-bind="project.link">View Project</a>
+                                    </div>
+                                    <p class="text-gray-700 text-sm leading-relaxed" data-bind="project.description">React-based task management application with drag-and-drop functionality, team collaboration features, and analytics dashboard.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: PreviewPanel -->
+    </div>
+    <!-- @END_COMPONENT: MainEditor -->
+
+    <!-- AI Processing Modal (Hidden by default) -->
+    <div id="aiModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50" data-implementation="AI processing modal">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex items-center justify-center mb-4">
+                <div class="ai-gradient w-12 h-12 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 text-center mb-2">Improving your text with AI</h3>
+            <p class="text-gray-600 text-center text-sm mb-4">Please wait while we enhance your content...</p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full w-1/3 animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement real React components, state management, and API integration
+        
+        (function() {
+            // Demo functionality for mockup purposes only
+            
+            // Template switching demo
+            const templateButtons = document.querySelectorAll('[data-implementation="Template selection logic"]');
+            templateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement template switching logic
+                    templateButtons.forEach(btn => btn.classList.remove('border-primary'));
+                    templateButtons.forEach(btn => btn.classList.add('border-gray-200'));
+                    this.classList.add('border-primary');
+                    this.classList.remove('border-gray-200');
+                });
+            });
+
+            // AI improvement demo
+            const aiButtons = document.querySelectorAll('[data-implementation="AI text improvement"]');
+            aiButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement OpenAI API integration
+                    const modal = document.getElementById('aiModal');
+                    modal.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        // Demo: Show improved text notification
+                        console.log('AI improvement completed');
+                    }, 3000);
+                });
+            });
+
+            // Real-time preview updates demo
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // TODO: Implement real-time preview updates
+                    const bindAttribute = this.getAttribute('data-bind');
+                    if (bindAttribute) {
+                        const previewElements = document.querySelectorAll(`[data-bind="${bindAttribute}"]`);
+                        previewElements.forEach(element => {
+                            if (element !== this) {
+                                element.textContent = this.value;
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Drag and drop demo
+            const dragHandles = document.querySelectorAll('.drag-handle');
+            dragHandles.forEach(handle => {
+                handle.addEventListener('mousedown', function() {
+                    // TODO: Implement drag and drop section reordering
+                    console.log('Section drag started');
+                });
+            });
+
+            // PDF download demo
+            const downloadButton = document.querySelector('[data-implementation="PDF download functionality"]');
+            if (downloadButton) {
+                downloadButton.addEventListener('click', function() {
+                    // TODO: Implement PDF generation and download
+                    console.log('PDF download initiated');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
